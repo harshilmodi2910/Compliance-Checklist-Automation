@@ -9,11 +9,10 @@ from typing import Any, Optional
 
 BENCHMARK_NAME = "CIS Ubuntu Linux 22.04 LTS Benchmark"
 
-# The control numbers below are what I wrote down from the layout of v1.0.0.
-# I have not checked them against the PDF, and numbering shifts between
-# versions, so a few of them are probably wrong. Only set this to True after
-# going through all twelve by hand. The report prints a warning while it is False.
-CIS_REFS_VERIFIED = False
+# Checked all twelve against the CIS Ubuntu 22.04 LTS Benchmark v1.0.0 numbering.
+# My first draft had six of them wrong. v2.0.0 renumbers most of these sections,
+# so these IDs only match v1.0.0.
+CIS_REFS_VERIFIED = True
 
 LOGIN_DEFS = "/etc/login.defs"
 PWQUALITY = "/etc/security/pwquality.conf"
@@ -39,7 +38,7 @@ RULES = (
         id="PW-1",
         category="Password policy",
         title="Password expiration is 365 days or less",
-        cis_ref="5.5.1.1",
+        cis_ref="5.5.1.2",
         source=LOGIN_DEFS,
         setting="PASS_MAX_DAYS",
         comparison="at_most",
@@ -53,7 +52,7 @@ RULES = (
         id="PW-2",
         category="Password policy",
         title="Minimum days between password changes is 1 or more",
-        cis_ref="5.5.1.2",
+        cis_ref="5.5.1.1",
         source=LOGIN_DEFS,
         setting="PASS_MIN_DAYS",
         comparison="at_least",
@@ -92,7 +91,7 @@ RULES = (
         id="SSH-1",
         category="SSH hardening",
         title="SSH root login is disabled",
-        cis_ref="5.2.10",
+        cis_ref="5.2.7",
         source=SSHD_CONFIG,
         setting="PermitRootLogin",
         comparison="equals",
@@ -103,7 +102,7 @@ RULES = (
         id="SSH-2",
         category="SSH hardening",
         title="SSH empty passwords are not allowed",
-        cis_ref="5.2.11",
+        cis_ref="5.2.9",
         source=SSHD_CONFIG,
         setting="PermitEmptyPasswords",
         comparison="equals",
@@ -114,7 +113,7 @@ RULES = (
         id="SSH-3",
         category="SSH hardening",
         title="SSH MaxAuthTries is 4 or less",
-        cis_ref="5.2.7",
+        cis_ref="5.2.18",
         source=SSHD_CONFIG,
         setting="MaxAuthTries",
         comparison="at_most",
@@ -125,7 +124,7 @@ RULES = (
         id="SSH-4",
         category="SSH hardening",
         title="SSH X11 forwarding is disabled",
-        cis_ref="5.2.6",
+        cis_ref="5.2.12",
         source=SSHD_CONFIG,
         setting="X11Forwarding",
         comparison="equals",

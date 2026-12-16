@@ -14,18 +14,18 @@ CIS benchmarks split their recommendations into Level 1 and Level 2 profiles. Le
 
 ## The rules
 
-The CIS references are not verified yet. They come from my notes on the v1.0.0 layout, numbering moves around between benchmark versions, and I haven't checked each one against the PDF. Treat them as placeholders until I do. The report prints a warning about this, controlled by `CIS_REFS_VERIFIED` in `checker/rules.py`.
+The CIS references match the CIS Ubuntu Linux 22.04 LTS Benchmark v1.0.0. My first draft had six of the twelve wrong, mostly in the SSH section, so I went back and checked each one. If you're using v2.0.0 of the benchmark, the numbers won't match, because that version renumbers most of these sections.
 
-| ID | CIS ref (unverified) | What it checks | File |
+| ID | CIS ref | What it checks | File |
 |---|---|---|---|
-| PW-1 | 5.5.1.1 | `PASS_MAX_DAYS` is 1 to 365 | `/etc/login.defs` |
-| PW-2 | 5.5.1.2 | `PASS_MIN_DAYS` is 1 or more | `/etc/login.defs` |
+| PW-1 | 5.5.1.2 | `PASS_MAX_DAYS` is 1 to 365 | `/etc/login.defs` |
+| PW-2 | 5.5.1.1 | `PASS_MIN_DAYS` is 1 or more | `/etc/login.defs` |
 | PW-3 | 5.5.1.3 | `PASS_WARN_AGE` is 7 or more | `/etc/login.defs` |
 | PW-4 | 5.4.1 | `minlen` is 14 or more | `/etc/security/pwquality.conf` |
-| SSH-1 | 5.2.10 | `PermitRootLogin no` | `/etc/ssh/sshd_config` |
-| SSH-2 | 5.2.11 | `PermitEmptyPasswords no` | `/etc/ssh/sshd_config` |
-| SSH-3 | 5.2.7 | `MaxAuthTries` is 4 or less | `/etc/ssh/sshd_config` |
-| SSH-4 | 5.2.6 | `X11Forwarding no` | `/etc/ssh/sshd_config` |
+| SSH-1 | 5.2.7 | `PermitRootLogin no` | `/etc/ssh/sshd_config` |
+| SSH-2 | 5.2.9 | `PermitEmptyPasswords no` | `/etc/ssh/sshd_config` |
+| SSH-3 | 5.2.18 | `MaxAuthTries` is 4 or less | `/etc/ssh/sshd_config` |
+| SSH-4 | 5.2.12 | `X11Forwarding no` | `/etc/ssh/sshd_config` |
 | FW-1 | 3.5.1.3 | `ENABLED=yes` | `/etc/ufw/ufw.conf` |
 | FP-1 | 6.1.1 | mode 644 or stricter, owner root:root | `/etc/passwd` |
 | FP-2 | 6.1.5 | mode 640 or stricter, owner root:shadow | `/etc/shadow` |
@@ -56,7 +56,7 @@ Exit codes are 0 when everything passes, 1 when any rule fails, and 2 for usage 
 Output on the failing sample, trimmed:
 
 ```
-[FAIL]  PW-1   5.5.1.1  Password expiration is 365 days or less
+[FAIL]  PW-1   5.5.1.2  Password expiration is 365 days or less
         PASS_MAX_DAYS is 99999, rule wants 365 or less
         fix: Set PASS_MAX_DAYS 365 (or lower) in /etc/login.defs. Accounts that already exist keep their old value until you run chage --maxdays 365 <user>.
 ...
